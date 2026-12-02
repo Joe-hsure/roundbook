@@ -1,0 +1,6 @@
+**/target/
+*.tar
+*.log
+.idea/
+k8s/secret.local.yaml
+k8s/access.local.yaml

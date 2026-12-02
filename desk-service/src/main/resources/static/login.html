@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f36">
+  <title>登录 · 巡检手册</title>
+  <link rel="stylesheet" href="/assets/desk.css">
+  <script src="/assets/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-panel">
+    <aside class="cover" aria-hidden="true">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">R</span> Roundbook</span>
+      <div class="notebook"><span class="binding"></span><div class="book-title">巡检手册<small>FIELD NOTES</small></div><i></i></div>
+    </aside>
+    <section class="login-form">
+      <div class="mobile-brand"><span class="brand"><span class="brand-mark" aria-hidden="true">R</span> Roundbook</span></div>
+      <p class="eyebrow">ROUNDBOOK / 工作台</p>
+      <h1>登录巡检台</h1>
+      <p class="intro">登录后，创建和查阅你的巡检卡。</p>
+      <form id="login" method="post" action="/login">
+        <label for="username">账号</label>
+        <input name="username" id="username" autocomplete="username" required autofocus>
+        <label for="password">密码</label>
+        <input type="password" name="password" id="password" autocomplete="current-password" required>
+        <input type="hidden" name="_csrf" id="csrf">
+        <p class="notice" id="message" role="alert"></p>
+        <button class="primary" id="submit" disabled>登录工作台 <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </main>
+</body></html>

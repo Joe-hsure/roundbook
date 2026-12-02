@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: roundbook-config
+  namespace: roundbook
+data:
+  database: roundbook
+  db-user: card_app
+  db-url: "jdbc:mysql://mysql:3306/roundbook?allowPublicKeyRetrieval=true&sslMode=DISABLED&connectTimeout=2000&socketTimeout=4000"
+  card-url: "http://card-service:8081"
+  redis-host: redis

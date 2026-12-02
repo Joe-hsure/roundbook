@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: roundbook-access
+  namespace: roundbook
+type: Opaque
+stringData:
+  desk-password: "__DESK_PASSWORD__"
+  service-password: "__SERVICE_PASSWORD__"
