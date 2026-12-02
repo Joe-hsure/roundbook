@@ -1,7 +1,7 @@
-**
-!card-service/
-!card-service/target/
-!card-service/target/card-service.jar
-!desk-service/
-!desk-service/target/
-!desk-service/target/desk-service.jar
+.git
+.idea
+.vscode
+**/target/
+*.log
+*.tar
+.env
