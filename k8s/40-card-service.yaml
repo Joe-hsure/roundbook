@@ -30,8 +30,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: card-service
-          image: docker.io/roundbook/card-service:1.1.0
-          imagePullPolicy: Never
+          image: 192.168.50.27:5000/roundbook/card-service:1.1.0
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8081
