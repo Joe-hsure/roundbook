@@ -3,8 +3,14 @@ kind: Ingress
 metadata:
   name: roundbook-ingress
   namespace: roundbook
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - roundbook.test
+      secretName: roundbook-tls
   rules:
      - host: roundbook.test
        http:
