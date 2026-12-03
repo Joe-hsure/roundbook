@@ -1,0 +1,34 @@
+#HTTP 跳转 HTTPS 的中间件
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: roundbook
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: false
+
+---
+# 资源二：只处理 HTTP 请求的 Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roundbook-http
+  namespace: roundbook
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.middlewares: roundbook-redirect-https@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: roundbook.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: desk-service
+                port:
+                  number: 8080
