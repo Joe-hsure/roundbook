@@ -5,7 +5,7 @@ metadata:
   namespace: roundbook
 spec:
   ingressClassName: traefik
-  rule:
+  rules:
      -host: roundbook.test
      http:
        paths:
