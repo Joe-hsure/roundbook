@@ -13,6 +13,6 @@ spec:
     matchNames:
       - roundbook
   endpoints:
-      - port: http
-        path: /actuator/prometheus
-        intervals: 15s
+    - port: http
+      path: /actuator/prometheus
+      intervals: 15s
