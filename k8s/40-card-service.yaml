@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: card-service
-          image: 192.168.50.27:5000/roundbook/card-service:1.1.0
+          image: 192.168.50.27:5000/roundbook/card-service:1.1.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
