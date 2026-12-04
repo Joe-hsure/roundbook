@@ -16,3 +16,11 @@ spec:
     - port: http
       path: /actuator/prometheus
       interval: 15s
+
+      basicAuth:
+        username:
+          name: roundbook-access
+          key: metrics-username
+        password:
+          name: roundbook-access
+          key: service-password
