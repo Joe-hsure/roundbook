@@ -5,7 +5,7 @@ metadata:
   namespace: roundbook
 spec:
   scaleTargetRef:
-    apiVersion: app/v1
+    apiVersion: apps/v1
     kind: Deployment
     name: card-service
   minReplicas: 1
