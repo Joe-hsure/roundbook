@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: card-service-alert
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: roundbook.rules
+      rules:
+        - alert: CardServiceMetricsDown
+          expr: |
+            up{namespace="roundbook",service="card-service"} == 0
+            or absent(up{namespace="roundbook",service="card-service"})
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Roundbook card-service 监控异常"
+            description: "card-service的Prometheus抓取失败或目标消失，持续超过一分钟"
