@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: card-service
   namespace: roundbook
+  labels:
+    app: card-service
 spec:
   type: ClusterIP
   selector:
