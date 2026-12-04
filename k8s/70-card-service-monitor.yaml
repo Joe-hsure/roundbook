@@ -15,4 +15,4 @@ spec:
   endpoints:
     - port: http
       path: /actuator/prometheus
-      intervals: 15s
+      interval: 15s
