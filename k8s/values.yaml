@@ -1,0 +1,52 @@
+
+# K3s 实验环境监控配置
+
+# 第一阶段暂不部署 Alertmanager，节省资源
+alertmanager:
+  enabled: false
+
+# K3s 的控制平面与标准 kubeadm 部署方式不同
+# 暂不采集这些控制平面组件的独立端点
+kubeEtcd:
+  enabled: false
+
+kubeControllerManager:
+  enabled: false
+
+kubeScheduler:
+  enabled: false
+
+kubeProxy:
+  enabled: false
+
+# Prometheus
+prometheus:
+  prometheusSpec:
+    retention: 3d
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+      limits:
+        memory: 1Gi
+
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi
+
+# Grafana
+grafana:
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: local-path
+    accessModes:
+      - ReadWriteOnce
+    size: 2Gi
